@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest Karin ♡</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  padding: 24px;
+  background: linear-gradient(135deg,#ffe3ee,#f6e2ff,#fff5f7);
+  font-family: Georgia, serif;
+  color: #a34470;
+  text-align: center;
+}
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(100%,460px);
+  padding: 32px 24px;
+  border: 2px solid white;
+  border-radius: 32px;
+  background: #ffffffc9;
+  box-shadow: 0 18px 55px #c77ba944;
+  animation: enter 1s ease;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bows {
+  font-size: 30px;
+}
+.cake {
+  font-size: 88px;
+  display: block;
+  margin: 12px;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+h1 {
+  font-size: clamp(29px,8vw,39px);
+  margin: 12px 0;
+  color: #ce6797;
+}
+p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: #e98ab3;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px #d77aa655;
+}
+button:hover {
+  transform: translateY(-2px);
+  background: #d96f9d;
+}
+#letter {
+  display: none;
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 22px;
+  background: #fff4f8;
+  border: 1px dashed #e9a2c1;
+  line-height: 1.9;
+  animation: enter .8s ease;
+}
+.sign {
+  font-style: italic;
+  font-size: 21px;
+  color: #c65c8c;
+}
+.tiny {
+  font-size: 13px;
+  color: #bd7a9b;
+}
+.float {
+  position: fixed;
+  bottom: -35px;
+  z-index: 1;
+  pointer-events: none;
+  animation: rise linear forwards;
+}
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="bows">🎀 💗 🎀</div>
+  <h1>Happy Birthday, Karin!</h1>
+  <span class="cake">🎂</span>
+  <p>
+    A little birthday surprise<br>
+    made just for you, with love. 🌷
+  </p>
+  <button id="open" onclick="openSurprise()">
+    Open Your Surprise 🎁
+  </button>
+  <section id="letter">
+    <h2>To my sweetest Karin 💗</h2>
+    <p>Happy Birthday, my beautiful girl! 🎂🌷</p>
+    <p>
+      I hope this new chapter of your life brings
+      you endless happiness, beautiful memories,
+      success, and everything your heart wishes for.
+    </p>
+    <p>
+      Never forget how special you are and how
+      lucky I am to have you in my life.
+    </p>
+    <p>
+      Keep smiling, keep shining, and never stop
+      being YOU! 🥹💕
+    </p>
+    <p class="sign">
+      Forever your friend,<br>
+      Your Roza ♡
+    </p>
+    <div style="font-size:38px">
+      🧸 🌸 💐 💞
+    </div>
+  </section>
+  <p class="tiny">Made with love, just for you ♡</p>
+</main>
+<script>
+function floatHeart() {
+  const el = document.createElement('span');
+  el.className = 'float';
+  el.textContent =
+    ['♡','💗','💕','✨','🌸'][
+      Math.floor(Math.random()*5)
+    ];
+  el.style.left = Math.random()*100+'vw';
+  el.style.fontSize =
+    (18+Math.random()*22)+'px';
+  el.style.animationDuration =
+    (4+Math.random()*4)+'s';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(),8500);
+}
+setInterval(floatHeart,650);
+function openSurprise() {
+  document.getElementById('letter').style.display = 'block';
+  document.getElementById('open').style.display = 'none';
+  for(let i=0;i<35;i++) {
+    setTimeout(floatHeart,i*55);
+  }
+}
+</script>
+</body>
+</html>
